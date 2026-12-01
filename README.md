@@ -1,4 +1,4 @@
-# Meu Financeiro 2.0
+# Meu Financeiro 2.1
 
 Aplicativo PWA de controle financeiro pessoal, com armazenamento local no dispositivo.
 
@@ -26,3 +26,6 @@ Os dados são salvos no `localStorage` do navegador. Não há login, sincroniza�
 
 ## Publicação
 Envie o conteúdo desta pasta para a raiz do repositório GitHub e habilite **Settings > Pages > Deploy from a branch > main > /(root)**.
+
+
+Versão 2.1: inclui cadastro de cartões, controle de faturas mensais, compras parceladas e acompanhamento das parcelas futuras. Os dados novos são armazenados junto ao estado local existente; a atualização mantém os lançamentos e orçamentos já salvos.
