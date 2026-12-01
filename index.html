@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Controle pessoal de orçamento, despesas e investimentos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Meu Financeiro</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e19;--panel:#111b2b;--panel2:#172438;--line:#25354b;--muted:#91a2b9;--text:#edf4ff;--green:#39d98a;--red:#ff6b78;--blue:#69a9ff;--amber:#ffc66d;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#19304c 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:90px}
+    button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1080px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#38d98b,#178a69);display:grid;place-items:center;color:#04150e;font-weight:900;font-size:20px;box-shadow:0 8px 25px #20c77b30}.brand h1{font-size:19px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.month{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 11px}
+    .hero{background:linear-gradient(125deg,#142c3c,#102337 55%,#142b2b);border:1px solid #285047;border-radius:24px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#39d98a0c;right:-60px;top:-100px}.eyebrow{color:#a7c7bb;text-transform:uppercase;letter-spacing:.11em;font-size:11px;font-weight:700}.balance{font-size:clamp(32px,7vw,46px);font-weight:800;letter-spacing:-.04em;margin:5px 0 17px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero-stat{background:#071a1a55;border:1px solid #ffffff12;border-radius:14px;padding:11px}.hero-stat span{display:block;color:#b6c8c3;font-size:11px}.hero-stat strong{display:block;margin-top:3px;font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,#121e30,#101a29);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px}.big{font-size:25px;font-weight:750;letter-spacing:-.03em}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}.progress{height:9px;background:#253349;border-radius:20px;overflow:hidden;margin:10px 0 7px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#22b875,#68e6a8);border-radius:20px;width:0}.budget-row{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:11px 0;border-bottom:1px solid #233249}.budget-row:last-child{border:0}.budget-row .progress{grid-column:1/-1;margin:2px 0 0;height:6px}.budget-row strong{font-size:13px}.budget-row small{color:var(--muted)}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650}.btn.primary{background:var(--green);border-color:var(--green);color:#062016}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.btn.small{font-size:12px;padding:7px 10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:30px}.tab.active{background:#183c32;border-color:#287e5b;color:#b6ffda}.section{display:none}.section.active{display:block}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:#b6c5d8}.field input,.field select{width:100%;background:#0b1422;border:1px solid #2a3a50;border-radius:11px;padding:11px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}.full{grid-column:1/-1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #26354a;font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}td:last-child,th:last-child{text-align:right}.empty{text-align:center;padding:26px;color:var(--muted)}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#203047;color:#b9c9dd}.pill.income{background:#123a2d;color:#81f0b8}.pill.expense{background:#42212b;color:#ffabb2}.notice{border:1px solid #69532d;background:#302719;color:#f5d69f;padding:12px;border-radius:12px;font-size:12px}.goal{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #26354a}.goal:last-child{border:0}.foot{color:#71839b;font-size:11px;text-align:center;padding:20px 5px}.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#e8fff3;color:#092318;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:9;display:none;font-weight:650;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1422ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.bottom-inner{display:flex;gap:8px;max-width:650px;width:100%;justify-content:space-around}.nav{border:0;background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:4px 8px}.nav b{font-size:18px}.nav.active{color:var(--green)}.modal-back{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:10}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px}.x{float:right;background:none;border:0;color:var(--muted);font-size:22px}
+    @media(max-width:720px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.app{padding:15px 13px 30px}.hero{padding:18px}.hero-stat strong{font-size:14px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.month{max-width:145px}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">M</div><div><h1>Meu Financeiro</h1><p>Seu dinheiro, sob seu controle</p></div></div>
+    <input class="month" id="monthPicker" type="month" aria-label="Mês de referência">
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Saldo do orçamento no mês</div>
+    <div class="balance" id="available">R$ 2.600,00</div>
+    <div class="hero-grid">
+      <div class="hero-stat"><span>Receita planejada</span><strong id="incomeHero">R$ 2.600</strong></div>
+      <div class="hero-stat"><span>Despesas realizadas</span><strong id="spentHero">R$ 0</strong></div>
+      <div class="hero-stat"><span>Investido no mês</span><strong id="investHero">R$ 0</strong></div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Seções">
+    <button class="tab active" data-tab="dashboard">Visão geral</button>
+    <button class="tab" data-tab="transactions">Lançamentos</button>
+    <button class="tab" data-tab="budget">Orçamento</button>
+    <button class="tab" data-tab="investments">Investimentos</button>
+    <button class="tab" data-tab="settings">Dados e ajustes</button>
+  </nav>
+
+  <main>
+    <section class="section active" id="dashboard">
+      <div class="grid">
+        <article class="card span-8">
+          <div class="card-head"><h2>Orçamento por categoria</h2><span class="sub" id="budgetMonthLabel"></span></div>
+          <div id="dashboardBudgets"></div>
+        </article>
+        <article class="card span-4">
+          <div class="card-head"><h2>Resumo do mês</h2></div>
+          <div class="sub">Total reservado para despesas e aportes</div><div class="big" id="plannedTotal">R$ 2.600</div>
+          <div class="budget-row"><small>Despesas registradas</small><strong id="spentSummary">R$ 0</strong></div>
+          <div class="budget-row"><small>Orçamento restante</small><strong class="positive" id="remainingSummary">R$ 2.600</strong></div>
+          <div class="budget-row"><small>Próximo recebimento</small><strong>5º dia útil</strong></div>
+          <div class="notice" style="margin-top:12px">O cartão voucher de alimentação é benefício separado. Registre aqui apenas o dinheiro que sair do seu salário.</div>
+        </article>
+        <article class="card span-6">
+          <div class="card-head"><h2>Últimos lançamentos</h2><button class="btn small" onclick="showTab('transactions')">Ver todos</button></div>
+          <div id="recentTransactions"></div>
+        </article>
+        <article class="card span-6">
+          <div class="card-head"><h2>Meta de investimentos</h2><span class="pill">Dez/2027</span></div>
+          <div class="sub">Meta de aportes programados</div><div class="big positive">R$ 13.000</div>
+          <div class="progress"><i id="goalProgress"></i></div>
+          <div class="sub" id="goalText">R$ 0 aportados de R$ 13.000</div>
+          <p class="sub" style="margin-top:13px">Plano: R$ 1.000 por mês na caixinha do Mercado Pago. Rendimentos não estão incluídos na meta de aportes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="transactions">
+      <article class="card">
+        <div class="card-head"><div><h2>Movimentações</h2><div class="sub">Registre receitas, despesas e aportes</div></div><button class="btn primary" onclick="openTransaction()">+ Novo</button></div>
+        <div class="actions" style="margin-bottom:12px"><select class="month" id="transactionFilter"><option value="all">Todos os meses</option></select><select class="month" id="typeFilter"><option value="all">Todos os tipos</option><option value="expense">Despesas</option><option value="investment">Investimentos</option><option value="income">Receitas</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="section" id="budget">
+      <div class="grid">
+        <article class="card span-7">
+          <div class="card-head"><h2>Planejamento mensal</h2><span class="pill">Dezembro/2026</span></div>
+          <div class="sub">Você pode editar os limites por mês. Alterações não apagam lançamentos anteriores.</div>
+          <div id="budgetEditor" style="margin-top:12px"></div>
+          <div class="actions" style="margin-top:14px"><button class="btn primary" onclick="saveBudget()">Salvar orçamento</button><button class="btn" onclick="resetBudget()">Restaurar valores iniciais</button></div>
+        </article>
+        <article class="card span-5">
+          <h2 style="margin-bottom:12px">Distribuição inicial</h2>
+          <div class="goal"><span>Salário líquido</span><strong>R$ 2.600</strong></div>
+          <div class="goal"><span>Investimentos planejados</span><strong class="positive">R$ 1.000</strong></div>
+          <div class="goal"><span>Faculdade (provisório)</span><strong>R$ 600</strong></div>
+          <p class="notice" style="margin-top:14px">A mensalidade da faculdade poderá mudar em janeiro ou fevereiro de 2027. Atualize o orçamento do mês assim que souber o novo valor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="investments">
+      <div class="grid">
+        <article class="card span-7">
+          <div class="card-head"><h2>Acompanhamento de aportes</h2><button class="btn primary small" onclick="openInvestment()">+ Registrar aporte</button></div>
+          <div class="sub">Plano de R$ 1.000 por mês até dezembro de 2027</div>
+          <div class="big positive" id="totalInvested">R$ 0,00</div>
+          <div class="sub">Total de aportes registrados no aplicativo</div>
+          <div class="progress"><i id="investmentProgress"></i></div>
+          <div class="sub" id="investmentProgressText">0% da meta de R$ 13.000</div>
+          <div id="investmentHistory" style="margin-top:14px"></div>
+        </article>
+        <article class="card span-5">
+          <h2>Plano de investimento</h2>
+          <div class="goal"><span>Instituição</span><strong>Mercado Pago</strong></div>
+          <div class="goal"><span>Aplicação mensal</span><strong>R$ 1.000</strong></div>
+          <div class="goal"><span>Prazo</span><strong>Dez/2027</strong></div>
+          <div class="goal"><span>Meta de aportes</span><strong>R$ 13.000</strong></div>
+          <p class="sub" style="margin-top:12px">Informe o aporte quando ele for efetivamente realizado. O app não consulta automaticamente seu saldo ou rendimento no Mercado Pago.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="settings">
+      <div class="grid">
+        <article class="card span-6">
+          <h2 style="margin-bottom:12px">Preferências</h2>
+          <div class="field"><label>Salário líquido mensal (R$)</label><input id="salarySetting" type="number" min="0" step=".01" value="2600"></div>
+          <div class="field"><label>Dia de recebimento</label><input value="5º dia útil" disabled></div>
+          <button class="btn primary" onclick="saveSettings()">Salvar preferências</button>
+        </article>
+        <article class="card span-6">
+          <h2 style="margin-bottom:12px">Backup e restauração</h2>
+          <p class="sub">Seus dados ficam neste dispositivo e neste navegador. Exporte um backup regularmente para não perder seus registros.</p>
+          <div class="actions"><button class="btn primary" onclick="exportData()">Exportar backup</button><label class="btn" for="importFile">Importar backup</label><input id="importFile" type="file" accept="application/json,.json" hidden onchange="importData(event)"></div>
+          <p class="sub" style="margin-top:12px">O backup inclui orçamento, lançamentos e configurações. Guarde o arquivo em local seguro.</p>
+        </article>
+        <article class="card span-12">
+          <h2>Privacidade e armazenamento</h2>
+          <p class="sub">O Meu Financeiro funciona localmente. Não há conta, sincronização ou envio automático dos dados para servidores. Limpar os dados do navegador pode apagar seus registros; mantenha backups.</p>
+          <div class="actions"><button class="btn danger" onclick="clearData()">Apagar todos os dados</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="foot">Meu Financeiro • Seus dados permanecem neste dispositivo</div>
+</div>
+
+<div class="bottom"><div class="bottom-inner">
+  <button class="nav active" data-tab="dashboard"><b>⌂</b>Início</button>
+  <button class="nav" data-tab="transactions"><b>＋</b>Lançamentos</button>
+  <button class="nav" data-tab="budget"><b>▤</b>Orçamento</button>
+  <button class="nav" data-tab="investments"><b>↗</b>Investir</button>
+  <button class="nav" data-tab="settings"><b>⚙</b>Ajustes</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-back" id="transactionModal">
+  <div class="modal"><button class="x" onclick="closeModal('transactionModal')">×</button><h2 id="transactionTitle">Novo lançamento</h2>
+    <form id="transactionForm" onsubmit="submitTransaction(event)">
+      <input type="hidden" id="txId">
+      <div class="field"><label>Tipo</label><select id="txType"><option value="expense">Despesa</option><option value="investment">Investimento</option><option value="income">Receita</option></select></div>
+      <div class="form-grid">
+        <div class="field full"><label>Descrição</label><input id="txDescription" required maxlength="70" placeholder="Ex.: mensalidade da faculdade"></div>
+        <div class="field"><label>Valor (R$)</label><input id="txAmount" type="number" min=".01" step=".01" required></div>
+        <div class="field"><label>Data</label><input id="txDate" type="date" required></div>
+        <div class="field full"><label>Categoria</label><select id="txCategory"></select></div>
+      </div>
+      <div class="actions"><button class="btn primary" type="submit">Salvar lançamento</button><button class="btn" type="button" onclick="closeModal('transactionModal')">Cancelar</button></div>
+    </form>
+  </div>
+</div>
+<div class="modal-back" id="investmentModal">
+  <div class="modal"><button class="x" onclick="closeModal('investmentModal')">×</button><h2>Registrar aporte</h2>
+    <form onsubmit="submitInvestment(event)">
+      <div class="field"><label>Valor aplicado (R$)</label><input id="invAmount" type="number" min=".01" step=".01" required value="1000"></div>
+      <div class="field"><label>Data do aporte</label><input id="invDate" type="date" required></div>
+      <div class="field"><label>Descrição</label><input id="invDescription" value="Aporte Mercado Pago"></div>
+      <button class="btn primary" type="submit">Registrar aporte</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const KEY='meuFinanceiro.v1';
+const initialBudget=[
+ {name:'Transporte',limit:0,kind:'expense'},
+ {name:'Alimentação',limit:100,kind:'expense'},
+ {name:'Faculdade',limit:600,kind:'expense'},
+ {name:'Celular',limit:30,kind:'expense'},
+ {name:'Investimentos',limit:1000,kind:'investment'},
+ {name:'Relacionamento',limit:300,kind:'expense'},
+ {name:'Compras pessoais',limit:300,kind:'expense'},
+ {name:'Outros / reserva',limit:270,kind:'expense'}
+];
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+const currentMonth=()=>today().slice(0,7);
+const monthName=m=>{if(!m)return '';let [y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})};
+let state=loadState();
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return {...s,transactions:s.transactions||[],budgets:s.budgets||{'2026-12':initialBudget.map(x=>({...x}))}}}catch(e){}return {salary:2600,transactions:[],budgets:{'2026-12':initialBudget.map(x=>({...x}))}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function month(){return document.getElementById('monthPicker').value||currentMonth()}
+function budgetFor(m){if(!state.budgets[m])state.budgets[m]=initialBudget.map(x=>({...x}));return state.budgets[m]}
+function txFor(m){return state.transactions.filter(t=>t.date?.startsWith(m))}
+function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2300)}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='budget')renderBudgetEditor();if(id==='transactions')renderTransactions();if(id==='investments')renderInvestments()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('monthPicker').value=currentMonth();
+document.getElementById('monthPicker').addEventListener('change',render);
+document.getElementById('transactionFilter').addEventListener('change',renderTransactions);
+document.getElementById('typeFilter').addEventListener('change',renderTransactions);
+function render(){
+ const m=month(),b=budgetFor(m),tx=txFor(m),expenses=sum(tx.filter(t=>t.type==='expense'),t=>t.amount),invest=sum(tx.filter(t=>t.type==='investment'),t=>t.amount),income=sum(tx.filter(t=>t.type==='income'),t=>t.amount);
+ const plannedIncome=Number(state.salary)||2600,planned=sum(b,x=>x.limit),spent=expenses+invest;
+ document.getElementById('available').textContent=money(plannedIncome-spent);
+ document.getElementById('incomeHero').textContent=money(plannedIncome);
+ document.getElementById('spentHero').textContent=money(expenses);
+ document.getElementById('investHero').textContent=money(invest);
+ document.getElementById('plannedTotal').textContent=money(planned);
+ document.getElementById('spentSummary').textContent=money(spent);
+ document.getElementById('remainingSummary').textContent=money(planned-spent);
+ document.getElementById('budgetMonthLabel').textContent=monthName(m);
+ document.getElementById('dashboardBudgets').innerHTML=b.map(c=>{
+   const used=sum(tx.filter(t=>t.category===c.name&&(c.kind==='investment'?t.type==='investment':t.type==='expense')),t=>t.amount),pct=c.limit?Math.min(100,used/c.limit*100):0;
+   return `<div class="budget-row"><div><strong>${esc(c.name)}</strong><br><small>${money(used)} de ${money(c.limit)}</small></div><strong class="${used>c.limit?'negative':''}">${c.limit?Math.round(pct)+'%':money(used)}</strong><div class="progress"><i style="width:${pct}%;background:${used>c.limit?'var(--red)':''}"></i></div></div>`
+ }).join('');
+ const recent=[...tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ document.getElementById('recentTransactions').innerHTML=recent.length?recent.map(txLine).join(''):'<div class="empty">Nenhum lançamento neste mês.</div>';
+ const totalInv=sum(state.transactions.filter(t=>t.type==='investment'&&t.date>='2026-12-01'&&t.date<='2027-12-31'),t=>t.amount);
+ document.getElementById('goalProgress').style.width=Math.min(100,totalInv/13000*100)+'%';
+ document.getElementById('goalText').textContent=`${money(totalInv)} aportados de R$ 13.000`;
+ renderTransactions();renderInvestments();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function txLine(t){return `<div class="goal"><div><strong>${esc(t.description)}</strong><div class="sub">${esc(t.category)} • ${t.date.split('-').reverse().join('/')}</div></div><strong class="${t.type==='income'?'positive':t.type==='expense'?'negative':'positive'}">${t.type==='expense'?'-': '+'}${money(t.amount)}</strong></div>`}
+function renderTransactions(){
+ const filter=document.getElementById('transactionFilter').value||'all',type=document.getElementById('typeFilter').value||'all';
+ const months=[...new Set(state.transactions.map(t=>t.date.slice(0,7)))].sort().reverse();
+ const sel=document.getElementById('transactionFilter'),old=sel.value;sel.innerHTML='<option value="all">Todos os meses</option>'+months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('');sel.value=months.includes(old)?old:'all';
+ const rows=state.transactions.filter(t=>(filter==='all'||t.date.startsWith(filter))&&(type==='all'||t.type===type)).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('transactionRows').innerHTML=rows.length?rows.map(t=>`<tr><td><strong>${esc(t.description)}</strong><br><span class="pill ${t.type}">${t.type==='expense'?'Despesa':t.type==='investment'?'Investimento':'Receita'}</span></td><td>${esc(t.category)}</td><td>${t.date.split('-').reverse().join('/')}</td><td class="${t.type==='expense'?'negative':'positive'}">${money(t.amount)}</td><td><button class="btn small" onclick="editTransaction('${t.id}')">Editar</button> <button class="btn small danger" onclick="deleteTransaction('${t.id}')">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nenhuma movimentação encontrada.</td></tr>';
+}
+function renderBudgetEditor(){const b=budgetFor(month());document.getElementById('budgetEditor').innerHTML=b.map((c,i)=>`<div class="field"><label>${esc(c.name)} ${c.kind==='investment'?'(aporte)':'(despesa)'}</label><input type="number" min="0" step=".01" data-budget-index="${i}" value="${c.limit}"></div>`).join('')}
+function saveBudget(){const b=budgetFor(month());document.querySelectorAll('[data-budget-index]').forEach(el=>b[+el.dataset.budgetIndex].limit=Math.max(0,Number(el.value)||0));persist();render();toast('Orçamento salvo!')}
+function resetBudget(){if(!confirm('Restaurar os valores iniciais deste mês?'))return;state.budgets[month()]=initialBudget.map(x=>({...x}));persist();renderBudgetEditor();render();toast('Valores iniciais restaurados.')}
+function openTransaction(){document.getElementById('transactionForm').reset();document.getElementById('txId').value='';document.getElementById('transactionTitle').textContent='Novo lançamento';document.getElementById('txDate').value=today();populateCategories();document.getElementById('transactionModal').style.display='grid'}
+function populateCategories(){const type=document.getElementById('txType').value;const b=budgetFor(month()).filter(c=>type==='investment'?c.kind==='investment':type==='expense'?c.kind==='expense':true);const names=type==='income'?['Salário','Outros']:b.map(c=>c.name);document.getElementById('txCategory').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('')}
+document.getElementById('txType').addEventListener('change',populateCategories);
+function closeModal(id){document.getElementById(id).style.display='none'}
+function submitTransaction(e){e.preventDefault();const id=document.getElementById('txId').value;const t={id:id||crypto.randomUUID(),type:document.getElementById('txType').value,description:document.getElementById('txDescription').value.trim(),amount:Number(document.getElementById('txAmount').value),date:document.getElementById('txDate').value,category:document.getElementById('txCategory').value};if(!t.description||!t.amount||!t.date)return;if(id)state.transactions=state.transactions.map(x=>x.id===id?t:x);else state.transactions.push(t);persist();closeModal('transactionModal');render();toast('Lançamento salvo!')}
+function editTransaction(id){const t=state.transactions.find(x=>x.id===id);if(!t)return;showTab('transactions');document.getElementById('txId').value=t.id;document.getElementById('txType').value=t.type;populateCategories();document.getElementById('txDescription').value=t.description;document.getElementById('txAmount').value=t.amount;document.getElementById('txDate').value=t.date;document.getElementById('txCategory').value=t.category;document.getElementById('transactionTitle').textContent='Editar lançamento';document.getElementById('transactionModal').style.display='grid'}
+function deleteTransaction(id){if(!confirm('Excluir este lançamento?'))return;state.transactions=state.transactions.filter(t=>t.id!==id);persist();render();toast('Lançamento excluído.')}
+function openInvestment(){document.getElementById('invDate').value=today();document.getElementById('investmentModal').style.display='grid'}
+function submitInvestment(e){e.preventDefault();const amount=Number(document.getElementById('invAmount').value),date=document.getElementById('invDate').value;if(!amount||!date)return;state.transactions.push({id:crypto.randomUUID(),type:'investment',description:document.getElementById('invDescription').value||'Aporte Mercado Pago',amount,date,category:'Investimentos'});persist();closeModal('investmentModal');render();toast('Aporte registrado!')}
+function renderInvestments(){const tx=state.transactions.filter(t=>t.type==='investment').sort((a,b)=>b.date.localeCompare(a.date));const total=sum(tx,t=>t.amount);document.getElementById('totalInvested').textContent=money(total);const goal=sum(tx.filter(t=>t.date>='2026-12-01'&&t.date<='2027-12-31'),t=>t.amount);document.getElementById('investmentProgress').style.width=Math.min(100,goal/13000*100)+'%';document.getElementById('investmentProgressText').textContent=`${money(goal)} de R$ 13.000 (${Math.round(goal/13000*100)}%)`;document.getElementById('investmentHistory').innerHTML=tx.length?tx.slice(0,8).map(txLine).join(''):'<div class="empty">Seus aportes registrados aparecerão aqui.</div>'}
+function saveSettings(){state.salary=Math.max(0,Number(document.getElementById('salarySetting').value)||0);persist();render();toast('Preferências salvas!')}
+function exportData(){const blob=new Blob([JSON.stringify({app:'Meu Financeiro',version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meu-financeiro-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado!')}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result),d=obj.data||obj;if(!Array.isArray(d.transactions)||!d.budgets)throw Error('Formato inválido');if(!confirm('Importar este backup e substituir os dados atuais?'))return;state=d;persist();document.getElementById('salarySetting').value=state.salary||2600;render();toast('Backup importado!')}catch(err){alert('Não foi possível importar: arquivo inválido.')}e.target.value=''};r.readAsText(f)}
+function clearData(){if(!confirm('Isso apagará todos os lançamentos, orçamentos e preferências deste navegador. Exporte um backup antes. Continuar?'))return;localStorage.removeItem(KEY);state=loadState();document.getElementById('salarySetting').value=state.salary;render();toast('Dados apagados.')}
+document.getElementById('salarySetting').value=state.salary||2600;
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+render();
+</script>
+</body>
+</html>
