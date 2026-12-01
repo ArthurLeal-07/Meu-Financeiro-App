@@ -1,26 +1,28 @@
-# Meu Financeiro — PWA para Android
+# Meu Financeiro 2.0
 
-## O que está incluído
-- Painel mensal com saldo, despesas, investimentos e orçamento por categoria.
-- Lançamentos de despesas, receitas e aportes, com edição e exclusão.
-- Orçamento mensal editável.
-- Acompanhamento da meta de R$ 13.000 em aportes entre dezembro/2026 e dezembro/2027.
-- Exportação e importação de backup JSON.
-- Armazenamento local no navegador e funcionamento offline após a primeira abertura.
+Aplicativo PWA de controle financeiro pessoal, com armazenamento local no dispositivo.
 
-## Orçamento inicial de dezembro/2026
-Salário líquido R$ 2.600; transporte R$ 0; alimentação R$ 100; faculdade R$ 600; celular R$ 30; investimentos R$ 1.000; relacionamento R$ 300; compras pessoais R$ 300; outros/reserva R$ 270.
+## Recursos
+- Dashboard com saldo do orçamento, despesas, investimentos e indicadores.
+- Lançamentos de receitas, despesas e aportes.
+- Compras parceladas: gera as parcelas futuras automaticamente.
+- Orçamento mensal por categoria.
+- Contas recorrentes com vencimento e registro de pagamento.
+- Acompanhamento de aportes e meta de R$ 13.000 até dezembro de 2027.
+- Relatórios mensais, gráficos simples e exportação CSV.
+- Patrimônio informado manualmente.
+- Backup e restauração em JSON.
+- Funciona offline após o primeiro acesso.
 
-## Como instalar no Android
-A instalação PWA exige que os arquivos sejam servidos por HTTPS (ou localhost). Não basta abrir o `index.html` diretamente.
+## Atualizar uma instalação existente no GitHub Pages
+1. Faça um backup pelo app antigo em **Dados e ajustes > Exportar backup**.
+2. No repositório GitHub, substitua os arquivos pelos arquivos desta versão (incluindo `index.html`, `sw.js`, manifest e ícones).
+3. Faça commit das alterações e aguarde o GitHub Pages publicar.
+4. Abra o endereço do app no celular com internet e atualize a página. Se o conteúdo antigo continuar aparecendo, feche o app completamente e abra novamente; o cache offline foi atualizado para v2.
+5. Os dados existentes são mantidos porque a versão 2.0 continua usando a chave local `meuFinanceiro.v1` e acrescenta os novos campos sem remover os anteriores.
 
-1. Publique o conteúdo desta pasta em uma hospedagem estática HTTPS de sua preferência (por exemplo, GitHub Pages ou Netlify).
-2. Abra o endereço HTTPS no Chrome do Android.
-3. No menu do navegador, escolha **Instalar app** ou **Adicionar à tela inicial**.
-4. Abra pelo ícone Meu Financeiro.
+## Dados e privacidade
+Os dados são salvos no `localStorage` do navegador. Não há login, sincronização em nuvem ou conexão automática com bancos/carteiras. O patrimônio é um valor manual. Faça backups periódicos e não publique arquivos de backup no repositório GitHub.
 
-## Privacidade e cuidados
-Os dados financeiros ficam no armazenamento local do navegador/dispositivo. Não há integração com Mercado Pago, banco ou nuvem. Exportar backup regularmente é importante: limpar os dados do navegador, trocar de aparelho ou desinstalar pode remover os dados locais. O arquivo JSON exportado contém informações financeiras; guarde-o em local privado.
-
-## Observação
-O saldo do painel é calculado como salário mensal menos despesas e aportes registrados no mês selecionado. Registre os gastos efetivos; o orçamento planejado não é automaticamente considerado gasto. O cartão voucher não é somado ao salário, pois é um benefício separado.
+## Publicação
+Envie o conteúdo desta pasta para a raiz do repositório GitHub e habilite **Settings > Pages > Deploy from a branch > main > /(root)**.
